@@ -7,17 +7,21 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #334155;
-      --border: #475569;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #10b981;
-      --danger: #ef4444;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --danger: #dc2626;
       --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     * {
@@ -27,7 +31,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -38,7 +42,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -47,27 +51,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     header h1 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      letter-spacing: -0.01em;
     }
 
     .badge {
       font-size: 0.72rem;
-      background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 20px 16px;
       display: grid;
@@ -75,9 +82,9 @@
       gap: 20px;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 920px) {
       .container {
-        grid-template-columns: 340px 1fr;
+        grid-template-columns: 350px 1fr;
         align-items: start;
       }
     }
@@ -86,38 +93,40 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       margin-bottom: 12px;
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     /* Upload Zone */
     .upload-zone {
-      border: 2px dashed var(--border);
+      border: 2px dashed var(--border-strong);
       border-radius: var(--radius);
-      padding: 24px 16px;
+      padding: 22px 16px;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
-      background: rgba(15, 23, 42, 0.4);
+      background: var(--surface-2);
     }
 
     .upload-zone:hover,
     .upload-zone.dragover {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.08);
+      background: var(--primary-soft);
     }
 
     .upload-zone p {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 8px;
     }
@@ -126,15 +135,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 6px;
+      padding: 9px 16px;
       border-radius: 8px;
-      border: none;
-      font-size: 0.9rem;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s, transform 0.1s;
-      color: white;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s, transform 0.1s;
+      color: #ffffff;
     }
 
     .btn:active {
@@ -142,7 +151,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -156,25 +165,34 @@
 
     .btn-accent {
       background: var(--accent);
-      color: #052e16;
     }
 
     .btn-accent:hover:not(:disabled) {
-      background: #059669;
-      color: white;
+      background: var(--accent-hover);
     }
 
     .btn-ghost {
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
+      border-color: var(--border-strong);
     }
 
     .btn-ghost:hover:not(:disabled) {
-      background: var(--border);
+      background: var(--surface-2);
+    }
+
+    .btn-danger-ghost {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: #fef2f2;
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 0.8rem;
     }
 
@@ -192,24 +210,29 @@
       gap: 6px;
       padding: 8px 6px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
       transition: all 0.15s;
     }
 
-    .ratio-chip.active {
-      background: rgba(59, 130, 246, 0.2);
+    .ratio-chip:hover {
       border-color: var(--primary);
-      color: #93c5fd;
+      color: var(--text);
+    }
+
+    .ratio-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .ratio-chip.mandatory {
-      border-color: #60a5fa;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.25);
     }
 
     .ratio-chip input {
@@ -232,13 +255,35 @@
       font-size: 0.85rem;
     }
 
-    select, input[type="number"] {
-      background: var(--bg);
-      color: var(--text);
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
       border-radius: 6px;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     /* Image List */
@@ -256,13 +301,15 @@
       height: 72px;
       border-radius: 8px;
       overflow: hidden;
-      border: 2px solid transparent;
+      border: 2px solid var(--border);
       cursor: pointer;
-      background: var(--bg);
+      background: var(--surface-2);
+      transition: border-color 0.15s;
     }
 
     .thumb-item.active {
       border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
     }
 
     .thumb-item img {
@@ -274,15 +321,15 @@
 
     .thumb-remove {
       position: absolute;
-      top: 2px;
-      right: 2px;
+      top: 3px;
+      right: 3px;
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fca5a5;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
       border: none;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1;
       cursor: pointer;
       display: flex;
@@ -290,7 +337,18 @@
       justify-content: center;
     }
 
+    .thumb-remove:hover {
+      background: var(--danger);
+    }
+
     /* Editor Workspace */
+    .editor-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     .editor-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -299,28 +357,42 @@
     }
 
     .tab-btn {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--text-muted);
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
     }
 
     .tab-btn.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: white;
+      color: #ffffff;
     }
 
     .crop-stage {
       position: relative;
       width: 100%;
-      min-height: 320px;
+      min-height: 340px;
       max-height: 65vh;
-      background: #020617;
+      background: #e2e8f0;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -344,17 +416,10 @@
       user-select: none;
     }
 
-    .crop-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-
     .crop-box {
       position: absolute;
-      border: 2px solid #38bdf8;
-      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.6);
+      border: 2px solid #2563eb;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.5);
       cursor: move;
       touch-action: none;
     }
@@ -364,8 +429,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
       background-size: 33.333% 33.333%;
       pointer-events: none;
     }
@@ -384,7 +449,8 @@
     .progress-bar {
       width: 100%;
       height: 8px;
-      background: var(--bg);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 10px;
@@ -401,6 +467,9 @@
     .empty-state {
       text-align: center;
       padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      margin: 16px;
       color: var(--text-muted);
     }
   </style>
@@ -408,12 +477,12 @@
 <body>
   <header>
     <h1>
-      ✂️ Batch Crop Gambar
+      Batch Crop Gambar
       <span class="badge">Resolusi Penuh</span>
     </h1>
     <div style="display:flex; gap:8px; align-items:center;">
       <button id="downloadAllBtn" class="btn btn-accent" disabled>
-        📦 Download Semua (.ZIP)
+        Download Semua (.ZIP)
       </button>
     </div>
   </header>
@@ -427,13 +496,13 @@
           <span id="imageCount" class="badge">0 gambar</span>
         </div>
         <div id="uploadZone" class="upload-zone">
-          <button type="button" class="btn btn-primary btn-sm">📁 Pilih dari Galeri / File</button>
+          <button type="button" class="btn btn-primary btn-sm">Pilih dari Galeri / File</button>
           <p>Bisa pilih banyak gambar sekaligus (Android Galeri & File Explorer)</p>
           <input id="fileInput" type="file" accept="image/*" multiple hidden />
         </div>
         <div id="thumbList" class="thumb-list" style="display:none;"></div>
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          <button id="clearAllBtn" class="btn btn-ghost btn-sm" style="display:none; width:100%;">🗑️ Hapus Semua Gambar</button>
+        <div style="margin-top:10px;">
+          <button id="clearAllBtn" class="btn btn-danger-ghost btn-sm" style="display:none; width:100%;">Hapus Semua Gambar</button>
         </div>
       </div>
 
@@ -449,7 +518,11 @@
       </div>
 
       <div class="card">
-        <div class="card-title">3. Pengaturan Export</div>
+        <div class="card-title">3. Pengaturan Posisi & Export</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="syncPositionCheck" checked />
+          <span>Samakan posisi crop untuk semua gambar</span>
+        </label>
         <div class="setting-row">
           <label for="formatSelect">Format Output</label>
           <select id="formatSelect">
@@ -479,15 +552,18 @@
     <section class="card">
       <div class="card-title">
         <span>Preview & Atur Posisi Crop</span>
-        <button id="centerCropBtn" class="btn btn-ghost btn-sm" style="display:none;">🎯 Reset ke Tengah</button>
+        <div class="editor-header-actions">
+          <button id="applyAllBtn" class="btn btn-ghost btn-sm" style="display:none;">Terapkan Posisi ke Semua</button>
+          <button id="centerCropBtn" class="btn btn-ghost btn-sm" style="display:none;">Reset ke Tengah</button>
+        </div>
       </div>
 
       <div id="editorTabs" class="editor-tabs"></div>
 
       <div id="cropStage" class="crop-stage">
         <div id="emptyState" class="empty-state">
-          <p style="font-size:1.05rem; margin-bottom:6px;">Belum ada gambar dipilih</p>
-          <p style="font-size:0.85rem;">Pilih banyak gambar di panel kiri, lalu geser kotak crop jika perlu.</p>
+          <p style="font-size:1rem; font-weight:600; color:var(--text); margin-bottom:4px;">Belum ada gambar dipilih</p>
+          <p style="font-size:0.84rem;">Pilih banyak gambar di panel kiri, lalu geser kotak crop jika perlu.</p>
         </div>
         <div id="cropWrapper" class="crop-wrapper" style="display:none;">
           <img id="previewImg" alt="Preview" />
@@ -516,7 +592,9 @@
       images: [], // { id, name, file, url, img, width, height, crops: { [ratioId]: { x, y, w, h } } }
       activeImageId: null,
       selectedRatios: new Set(["1:1"]),
-      activeRatioId: "1:1"
+      activeRatioId: "1:1",
+      // Normalized position (0..1) per ratio when sync is active
+      sharedOffsets: {} // { [ratioId]: { rx: 0.5, ry: 0.5 } }
     };
 
     const fileInput = document.getElementById("fileInput");
@@ -534,6 +612,8 @@
     const cropInfo = document.getElementById("cropInfo");
     const cropResolution = document.getElementById("cropResolution");
     const centerCropBtn = document.getElementById("centerCropBtn");
+    const applyAllBtn = document.getElementById("applyAllBtn");
+    const syncPositionCheck = document.getElementById("syncPositionCheck");
     const downloadAllBtn = document.getElementById("downloadAllBtn");
     const formatSelect = document.getElementById("formatSelect");
     const folderMode = document.getElementById("folderMode");
@@ -550,10 +630,10 @@
         label.className = `ratio-chip ${isActive ? "active" : ""} ${r.mandatory ? "mandatory" : ""}`;
         label.innerHTML = `
           <input type="checkbox" ${isActive ? "checked" : ""} ${r.mandatory ? "disabled" : ""} />
-          <span>${r.label}${r.mandatory ? " ★" : ""}</span>
+          <span>${r.label}${r.mandatory ? " (Wajib)" : ""}</span>
         `;
         label.addEventListener("click", (e) => {
-          if (r.mandatory) return; // 1:1 wajib aktif
+          if (r.mandatory) return;
           e.preventDefault();
           if (state.selectedRatios.has(r.id)) {
             state.selectedRatios.delete(r.id);
@@ -573,8 +653,8 @@
       ratioCount.textContent = `${state.selectedRatios.size} dipilih`;
     }
 
-    // Compute default max center crop in original pixel coordinates
-    function computeDefaultCrop(imgW, imgH, ratioObj) {
+    // Compute crop box in original pixel coordinates using normalized offset (rx, ry in 0..1)
+    function computeCrop(imgW, imgH, ratioObj, rx = 0.5, ry = 0.5) {
       const targetRatio = ratioObj.w / ratioObj.h;
       const imgRatio = imgW / imgH;
       let w, h;
@@ -585,17 +665,38 @@
         w = imgW;
         h = Math.round(w / targetRatio);
       }
-      const x = Math.round((imgW - w) / 2);
-      const y = Math.round((imgH - h) / 2);
+      const maxX = Math.max(0, imgW - w);
+      const maxY = Math.max(0, imgH - h);
+      const x = Math.round(maxX * rx);
+      const y = Math.round(maxY * ry);
       return { x, y, w, h };
     }
 
     function getOrCreateCrop(imageItem, ratioId) {
       if (!imageItem.crops[ratioId]) {
         const ratioObj = RATIOS.find((r) => r.id === ratioId);
-        imageItem.crops[ratioId] = computeDefaultCrop(imageItem.width, imageItem.height, ratioObj);
+        const shared = state.sharedOffsets[ratioId];
+        const rx = shared ? shared.rx : 0.5;
+        const ry = shared ? shared.ry : 0.5;
+        imageItem.crops[ratioId] = computeCrop(imageItem.width, imageItem.height, ratioObj, rx, ry);
       }
       return imageItem.crops[ratioId];
+    }
+
+    // Apply normalized position of a crop to all images for the given ratio
+    function syncCropToAllImages(sourceItem, ratioId) {
+      const crop = getOrCreateCrop(sourceItem, ratioId);
+      const maxX = Math.max(1, sourceItem.width - crop.w);
+      const maxY = Math.max(1, sourceItem.height - crop.h);
+      const rx = sourceItem.width - crop.w > 0 ? crop.x / maxX : 0.5;
+      const ry = sourceItem.height - crop.h > 0 ? crop.y / maxY : 0.5;
+
+      state.sharedOffsets[ratioId] = { rx, ry };
+      const ratioObj = RATIOS.find((r) => r.id === ratioId);
+
+      state.images.forEach((imgItem) => {
+        imgItem.crops[ratioId] = computeCrop(imgItem.width, imgItem.height, ratioObj, rx, ry);
+      });
     }
 
     // Handle file selection
@@ -652,6 +753,7 @@
       state.images.forEach((img) => URL.revokeObjectURL(img.url));
       state.images = [];
       state.activeImageId = null;
+      state.sharedOffsets = {};
       updateUI();
     });
 
@@ -717,6 +819,7 @@
         cropWrapper.style.display = "none";
         cropInfo.style.display = "none";
         centerCropBtn.style.display = "none";
+        applyAllBtn.style.display = "none";
         return;
       }
 
@@ -724,6 +827,7 @@
       cropWrapper.style.display = "inline-block";
       cropInfo.style.display = "flex";
       centerCropBtn.style.display = "inline-flex";
+      applyAllBtn.style.display = state.images.length > 1 ? "inline-flex" : "none";
 
       previewImg.onload = () => renderCropBox();
       previewImg.src = item.url;
@@ -742,7 +846,7 @@
       cropBox.style.width = `${crop.w * scaleX}px`;
       cropBox.style.height = `${crop.h * scaleY}px`;
 
-      cropResolution.textContent = `Output Asli: ${crop.w} × ${crop.h} px (${item.name})`;
+      cropResolution.textContent = `Output Asli: ${crop.w} x ${crop.h} px (${item.name})`;
     }
 
     window.addEventListener("resize", renderCropBox);
@@ -751,8 +855,27 @@
       const item = state.images.find((x) => x.id === state.activeImageId);
       if (!item) return;
       const ratioObj = RATIOS.find((r) => r.id === state.activeRatioId);
-      item.crops[state.activeRatioId] = computeDefaultCrop(item.width, item.height, ratioObj);
+      item.crops[state.activeRatioId] = computeCrop(item.width, item.height, ratioObj, 0.5, 0.5);
+      if (syncPositionCheck.checked) {
+        syncCropToAllImages(item, state.activeRatioId);
+      }
       renderCropBox();
+    });
+
+    applyAllBtn.addEventListener("click", () => {
+      const item = state.images.find((x) => x.id === state.activeImageId);
+      if (!item) return;
+      syncCropToAllImages(item, state.activeRatioId);
+      renderCropBox();
+    });
+
+    syncPositionCheck.addEventListener("change", () => {
+      if (syncPositionCheck.checked) {
+        const item = state.images.find((x) => x.id === state.activeImageId);
+        if (item) {
+          syncCropToAllImages(item, state.activeRatioId);
+        }
+      }
     });
 
     // Dragging crop box (mouse + touch)
@@ -788,12 +911,16 @@
       renderCropBox();
     });
 
-    cropBox.addEventListener("pointerup", () => {
+    function finishDrag() {
+      if (!dragState) return;
+      if (syncPositionCheck.checked) {
+        syncCropToAllImages(dragState.item, state.activeRatioId);
+      }
       dragState = null;
-    });
-    cropBox.addEventListener("pointercancel", () => {
-      dragState = null;
-    });
+    }
+
+    cropBox.addEventListener("pointerup", finishDrag);
+    cropBox.addEventListener("pointercancel", finishDrag);
 
     // Export all cropped images at full resolution into 1 ZIP
     downloadAllBtn.addEventListener("click", async () => {
